@@ -209,19 +209,25 @@ function PatientCard({
   const age = new Date().getFullYear() - new Date(patient.dateOfBirth).getFullYear();
   
   return (
-    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-200 hover:border-blue-300 dark:hover:border-blue-600">
+    <Link
+      href={`/patient/${patient._id}`}
+      className="block bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-200 hover:border-blue-300 dark:hover:border-blue-600 cursor-pointer group"
+    >
       <div className="flex justify-between items-start">
         <div>
-          <h3 className="font-semibold text-lg text-slate-800 dark:text-slate-200">
+          <h3 className="font-semibold text-lg text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
             {patient.firstName} {patient.lastName}
           </h3>
           <p className="text-sm text-slate-600 dark:text-slate-400">
             {age} years old • MRN: {patient.medicalRecordNumber || "N/A"}
           </p>
         </div>
-        <span className="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-xs font-medium">
-          Active
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-xs font-medium">
+            Active
+          </span>
+          <span className="text-slate-400 group-hover:text-blue-500 transition-colors">→</span>
+        </div>
       </div>
       <div className="mt-3 flex gap-4 text-sm text-slate-600 dark:text-slate-400">
         {patient.email && (
@@ -235,7 +241,7 @@ function PatientCard({
           </span>
         )}
       </div>
-    </div>
+    </Link>
   );
 }
 
