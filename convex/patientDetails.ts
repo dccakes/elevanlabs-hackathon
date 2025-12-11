@@ -1,5 +1,6 @@
 import { query } from "./_generated/server";
 import { v } from "convex/values";
+import { Id } from "./_generated/dataModel";
 
 /**
  * Get a patient with all their treatment plans and medicines in one query.
@@ -174,7 +175,7 @@ export const getPatientActiveTreatments = query({
 
     // For each active plan, get only active medicines
     const allActiveMedications: Array<{
-      _id: typeof activePlans[0]["_id"] extends infer T ? T : never;
+      _id: Id<"medicines">;
       treatmentPlanName: string;
       name: string;
       dosage: string;
@@ -358,7 +359,7 @@ export const getPatientFullProfile = query({
 
     const now = new Date().toISOString();
     const upcomingAppointments: Array<{
-      _id: typeof treatmentPlans[0]["_id"] extends infer T ? T : never;
+      _id: Id<"appointments">;
       treatmentPlanName: string;
       title: string;
       scheduledDate: string;

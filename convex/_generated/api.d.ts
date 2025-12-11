@@ -13,6 +13,7 @@ import type * as auth from "../auth.js";
 import type * as http from "../http.js";
 import type * as medicalComments from "../medicalComments.js";
 import type * as medicines from "../medicines.js";
+import type * as patientDetails from "../patientDetails.js";
 import type * as patients from "../patients.js";
 import type * as seed from "../seed.js";
 import type * as treatmentPlans from "../treatmentPlans.js";
@@ -29,6 +30,7 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   medicalComments: typeof medicalComments;
   medicines: typeof medicines;
+  patientDetails: typeof patientDetails;
   patients: typeof patients;
   seed: typeof seed;
   treatmentPlans: typeof treatmentPlans;
